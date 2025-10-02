@@ -278,8 +278,10 @@ function onKey(e){
       updateAcc();
       setTimeout(playSuccessSfx, 150);
       if (matches === totalPairs) stopTimer();
-      firstPick = null;
-      locking = false;
+      setTimeout(() => {
+          firstPick = null;
+          locking = false;
+      }, 300);
   } else {
       firstPick.btn.classList.add('mismatch');
       clickedButton.classList.add('mismatch');
